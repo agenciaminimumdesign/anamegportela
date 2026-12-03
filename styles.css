@@ -1,0 +1,90 @@
+:root {
+  --bg: #f7f0e5;
+  --ink: #271c1b;
+  --border: #d2c2a5;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, sans-serif; }
+.card {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 480px);
+  width: min(100%, clamp(420px, calc(100dvh * .5595703125), 600px));
+  margin: 0 auto;
+  isolation: isolate;
+}
+.wm {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1146 / 2048;
+  background: url(assets/watermark.png) top center / 100% auto no-repeat;
+  pointer-events: none;
+}
+.in { position: relative; min-height: 178.708551cqw; padding-top: 28.795812cqw; padding-bottom: 21.204188cqw; }
+.brand { width: 74.956370cqw; margin: 0 auto; line-height: 0; transform: translateX(.130890cqw); }
+.logo { display: block; width: 100%; height: auto; }
+.btns { width: 78.883072cqw; margin: 18.499127cqw auto 0; display: flex; flex-direction: column; gap: 1.483421cqw; }
+.btn {
+  --button-border: .523560cqw;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: max(15.183246cqw, 46px);
+  flex-shrink: 0;
+  border: var(--button-border) solid var(--border);
+  border-radius: 4.450262cqw;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: max(3.839442cqw, 12px);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+.btn-icon {
+  position: absolute;
+  left: calc(6.631762cqw - var(--button-border));
+  top: 50%;
+  width: var(--icon-width, 7.329843cqw);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.btn-label {
+  display: block;
+  width: max(var(--label-width), var(--label-min-width));
+  height: auto;
+  flex-shrink: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.btn:focus-visible { outline: max(.261780cqw, 2px) solid var(--ink); outline-offset: max(.436300cqw, 3px); }
+.btn:active { background-color: #49332b; }
+@media (hover: hover) {
+  .btn:hover { background-color: #382723; box-shadow: 0 .174520cqw .698080cqw #271c1b20; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; background: Canvas; color: LinkText; }
+  .btn-icon, .btn-label { display: none; }
+  .btn .sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+}
+
+/* Proporções medidas no cartão original de 1146 × 2048 px. */
+#whatsapp { --icon-width: 7.41710297cqw; --label-width: 24.52006981cqw; --label-min-width: 85.1515px; }
+#instagram { --icon-width: 7.94066318cqw; --label-width: 26.87609075cqw; --label-min-width: 93.3333px; }
+#email { --icon-width: 7.94066318cqw; --label-width: 16.23036649cqw; --label-min-width: 56.3636px; }
+#localizacao { --icon-width: 7.94066318cqw; --label-width: 33.33333333cqw; --label-min-width: 115.7576px; }
